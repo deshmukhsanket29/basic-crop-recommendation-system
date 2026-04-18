@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Recommendation System 🌾</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-card">
+            <div>
+                <p class="eyebrow">Farm Smart</p>
+                <h1>Crop Recommendation System</h1>
+                <p>Enter your soil and weather details to get the best crop suggestion.</p>
+            </div>
+            <div class="hero-icon">🌱</div>
+        </header>
+
+        <main class="content-card">
+            <section class="form-section">
+                <h2>Input Details</h2>
+                <form method="post" novalidate>
+                    <div class="input-grid">
+                        <label>
+                            Nitrogen (N)
+                            <input type="number" name="N" step="any" min="0" value="{{ values.N }}" required />
+                        </label>
+                        <label>
+                            Phosphorus (P)
+                            <input type="number" name="P" step="any" min="0" value="{{ values.P }}" required />
+                        </label>
+                        <label>
+                            Potassium (K)
+                            <input type="number" name="K" step="any" min="0" value="{{ values.K }}" required />
+                        </label>
+                        <label>
+                            Temperature (°C)
+                            <input type="number" name="temperature" step="any" min="0" value="{{ values.temperature }}" required />
+                        </label>
+                        <label>
+                            Humidity (%)
+                            <input type="number" name="humidity" step="any" min="0" value="{{ values.humidity }}" required />
+                        </label>
+                        <label>
+                            pH
+                            <input type="number" name="ph" step="any" min="0" value="{{ values.ph }}" required />
+                        </label>
+                        <label class="full-width">
+                            Rainfall (mm)
+                            <input type="number" name="rainfall" step="any" min="0" value="{{ values.rainfall }}" required />
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-button">Get Crop Suggestion 🌾</button>
+                </form>
+
+                {% if error %}
+                <div class="message error">{{ error }}</div>
+                {% endif %}
+            </section>
+
+            {% if prediction %}
+            <section class="result-section">
+                <div class="result-card">
+                    <span class="result-icon">🌿</span>
+                    <div>
+                        <p class="result-label">Recommended Crop</p>
+                        <h2>{{ prediction }}</h2>
+                        {% if hindi %}
+                        <p class="hint-text">Hindi: {{ hindi }}</p>
+                        {% endif %}
+                        <p class="result-help">This recommendation is based on crop nutrient and weather data.</p>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+        </main>
+
+        <footer class="footer-note">
+            <p>Designed for farmers and agriculture enthusiasts — simple, clean, and easy to use.</p>
+        </footer>
+    </div>
+</body>
+</html>
